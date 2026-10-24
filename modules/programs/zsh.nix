@@ -51,6 +51,12 @@
       export EDITOR="vim"
       export VISUAL="vim"
 
+      # Since 0.9.2 herdr panes set TERM_PROGRAM=herdr, which isn't on Claude
+      # Code's list of terminals that get OSC 8 hyperlinks, so its file and PR
+      # links stopped being clickable there. herdr's maintainer suggests this
+      # until Claude Code knows herdr (herdrdev/herdr#4748).
+      [[ "$TERM_PROGRAM" == herdr ]] && export FORCE_HYPERLINK=1
+
       # nix shortcuts
       shell() {
           nix-shell '<nixpkgs>' -A "$1"

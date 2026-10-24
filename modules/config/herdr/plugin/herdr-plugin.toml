@@ -1,0 +1,59 @@
+# A local herdr plugin, linked once with
+#   herdr plugin link ~/.config/nixos-config/modules/config/herdr/plugin
+# (herdr keeps the registration itself; see modules/programs/herdr.nix).
+#
+# It owns the space tags of ../space-tag.sh: the startup hook puts them back
+# after a server restart, which forgets them, and the actions offer them on a
+# space from herdr's UI as well as from the prefix+t / prefix+i keys.
+#
+# It also hosts the popups, the code viewer (prefix+f) and the picker of
+# agents, spaces and repos (prefix+space, ../go.sh): a keybinding popup can't
+# be given a title and shows "popup", a plugin's can, and AeroSpace's herdr
+# mode can open a plugin's from outside herdr.
+#
+# The id predates the viewer; renaming it would mean relinking on every
+# machine, for no change in behaviour.
+
+id = "mine.spaces"
+name = "Workflow"
+version = "0.2.0"
+min_herdr_version = "0.9.0"
+description = "Space tags (keep / scratch, notes), the code viewer and the agent picker"
+platforms = ["macos"]
+
+[[startup]]
+command = ["herdr-space-tag", "restore"]
+
+[[actions]]
+id = "keep"
+title = "Mark space: keep"
+contexts = ["workspace"]
+command = ["herdr-space-tag", "keep"]
+
+[[actions]]
+id = "scratch"
+title = "Mark space: scratch"
+contexts = ["workspace"]
+command = ["herdr-space-tag", "scratch"]
+
+[[actions]]
+id = "clear"
+title = "Clear space mark"
+contexts = ["workspace"]
+command = ["herdr-space-tag", "clear"]
+
+[[panes]]
+id = "code"
+title = "Code"
+placement = "popup"
+width = "90%"
+height = "90%"
+command = ["herdr-view"]
+
+[[panes]]
+id = "go"
+title = "Go"
+placement = "popup"
+width = "70%"
+height = "60%"
+command = ["herdr-go"]

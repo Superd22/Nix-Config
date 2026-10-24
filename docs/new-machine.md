@@ -131,7 +131,7 @@ replaces it.
 `build-switch` builds `darwinConfigurations.$(hostname -s)`, so the new Mac's
 name has to match a directory under `hosts/`. Either rename the Mac (System
 Settings > General > About > Name, or `sudo scutil --set LocalHostName
-David-M3-Pro`) or copy `hosts/David-M3-Pro` to `hosts/<new-name>` and commit
+David-M4-Max`) or copy `hosts/David-M4-Max` to `hosts/<new-name>` and commit
 it. `doctor` checks this.
 
 ### 6. Clone and run doctor

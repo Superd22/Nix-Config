@@ -14,5 +14,9 @@ base-packages ++ [
   dockutil
   aerospace
   xcodes
+  # iOS simulator automation, for ios-simulator-mcp. fb-idb is the client
+  # (overlays/fb-idb.nix), idb-companion the native side it talks to.
+  fb-idb
+  idb-companion
   ruby_3_2_0
 ]

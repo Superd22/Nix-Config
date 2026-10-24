@@ -13,7 +13,10 @@
     ./starship.nix
     ./git.nix
     ./vim.nix
+    ./neovim.nix
     ./alacritty.nix
+    ./ghostty.nix
+    ./herdr.nix
     ./ssh.nix
     ./tmux.nix
     ./direnv.nix

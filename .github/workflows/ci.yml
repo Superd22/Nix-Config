@@ -2,7 +2,7 @@
 #
 # `hosts/example` is the seed the setup wizard copies, and nobody runs it day to
 # day, so it rots silently unless something checks it. That is the gap this
-# workflow closes, and it is deliberately the only host here: `David-M3-Pro` is
+# workflow closes, and it is deliberately the only host here: `David-M4-Max` is
 # verified every time its owner runs `build-switch`, and evaluating it in CI
 # would mean faking the private `secrets` input it enables — checking a system
 # that is not the one actually built.

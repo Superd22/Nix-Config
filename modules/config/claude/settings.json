@@ -29,10 +29,28 @@
       "Bash(npx prettier *)",
       "Bash(git commit *)",
       "Bash(gh issue *)",
-      "Bash(python3 -)"
+      "Bash(python3 -)",
+      "mcp__mcp-wm-prodeng-staging__mcp-db___query",
+      "mcp__mcp-wm-prodeng-staging__mcp-db___list_schemas",
+      "mcp__mcp-wm-prodeng-staging__mcp-db___describe_table",
+      "mcp__mcp-wm-prodeng-staging__mcp-db___search_tables"
     ]
   },
   "model": "opus",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/Users/david/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "chrome-devtools-mcp@claude-plugins-official": true,
     "datadog@claude-plugins-official": true,
@@ -68,14 +86,34 @@
         "source": "directory",
         "path": "/Users/david/wmtn/backend/packages/claude"
       }
+    },
+    "samspike-dev": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/david/wmtn/backend/.claude/worktrees/sam-mods-spike/packages/claude/sam/spike"
+      }
     }
   },
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5": {
       "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
     }
   },
   "switchModelsOnFlag": false,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Queries via mcp-wm-prodeng-staging and psql via the withPg zsh alias target staging and are fine, including writes for QA fixtures."
+    ],
+    "environment": [
+      "$defaults",
+      "The mcp-wm-prodeng-staging MCP server and the zsh alias withPg both connect to the STAGING Postgres, not production. Reads and writes through them are staging QA and are allowed. The mcp-db MCP server (without -staging) is production and read-only."
+    ]
+  },
+  "skipWorkflowUsageWarning": true
 }

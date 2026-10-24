@@ -1,0 +1,52 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "discord-soundboard",
+  "title": "Discord Soundboard",
+  "description": "Search and play Discord soundboard sounds through the local Discord RPC socket.",
+  "icon": "icon.png",
+  "author": "david",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "play-soundboard",
+      "title": "Discord Play Soundboard",
+      "description": "Browse every soundboard sound you can use and play it in your current voice channel.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "clientId",
+      "title": "Client ID",
+      "description": "Client ID of your own Discord application (Developer Portal → OAuth2).",
+      "type": "textfield",
+      "required": true
+    },
+    {
+      "name": "clientSecret",
+      "title": "Client Secret",
+      "description": "Client Secret of the same application.",
+      "type": "password",
+      "required": true
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.7.1",
+    "@raycast/utils": "^2.3.2"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "eslint": "^9",
+    "prettier": "^3",
+    "typescript": "^5"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "typecheck": "tsc --noEmit"
+  }
+}

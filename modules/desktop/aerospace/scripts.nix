@@ -5,10 +5,30 @@
 # PATH rather than a login shell's, so a bare name on PATH would not resolve.
 { pkgs }:
 
-{
+rec {
   workspace-to-next-monitor = pkgs.writeShellApplication {
     name = "workspace-to-next-monitor";
     runtimeInputs = with pkgs; [ aerospace jq ];
     text = builtins.readFile ./next-monitor-of-workspace.sh;
+  };
+
+  herdr-key = pkgs.writeShellApplication {
+    name = "herdr-key";
+    runtimeInputs = [ pkgs.jq herdr-agent ];
+    text = builtins.readFile ./herdr-key.sh;
+  };
+
+  # The same script modules/programs/herdr.nix puts on the PATH, here for
+  # herdr-key, whose PATH is AeroSpace's. Built from the same inputs, it is
+  # the same store path.
+  herdr-agent = pkgs.writeShellApplication {
+    name = "herdr-agent";
+    runtimeInputs = with pkgs; [ jq git ];
+    text = builtins.readFile ../../config/herdr/agent.sh;
+  };
+
+  ghostty-window = pkgs.writeShellApplication {
+    name = "ghostty-window";
+    text = builtins.readFile ./ghostty-window.sh;
   };
 }

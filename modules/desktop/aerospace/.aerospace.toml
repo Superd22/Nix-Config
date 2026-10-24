@@ -122,7 +122,8 @@ outer.right = 2
 # All possible commands: https://nikitabobko.github.io/AeroSpace/commands
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#exec-and-forget
-ctrl-enter = 'exec-and-forget open -n -a Warp'
+# See ghostty-window.sh for why not `open -n -a Ghostty`.
+ctrl-enter = 'exec-and-forget ghostty-window'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#layout
 ctrl-slash = 'layout tiles horizontal vertical'
@@ -237,6 +238,61 @@ ctrl-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
 ctrl-shift-semicolon = 'mode service'
+
+# Drive herdr instead of AeroSpace until pressed again: the same chords act on
+# herdr's tabs, spaces and panes. See herdr-key.sh for why AeroSpace keeps the
+# keys rather than passing them through to the terminal. `herdr-key mode`
+# shows the mode in herdr's tab bar.
+ctrl-shift-g = ['mode herdr', 'exec-and-forget herdr-key mode on']
+
+[mode.herdr.binding]
+ctrl-shift-g = ['mode main', 'exec-and-forget herdr-key mode off']
+
+# Agents and spaces, not tabs (see herdr-key.sh). Digits are agents in the
+# sidebar's order; shifted, they are spaces. Up and down walk the agents the
+# way the sidebar lists them, left and right the spaces. Letters are named by
+# their QWERTY position (key-mapping above); t, s and p sit in the same place
+# on AZERTY.
+ctrl-1 = 'exec-and-forget herdr-key agent 1'
+ctrl-2 = 'exec-and-forget herdr-key agent 2'
+ctrl-3 = 'exec-and-forget herdr-key agent 3'
+ctrl-4 = 'exec-and-forget herdr-key agent 4'
+ctrl-5 = 'exec-and-forget herdr-key agent 5'
+ctrl-6 = 'exec-and-forget herdr-key agent 6'
+ctrl-7 = 'exec-and-forget herdr-key agent 7'
+ctrl-8 = 'exec-and-forget herdr-key agent 8'
+ctrl-9 = 'exec-and-forget herdr-key agent 9'
+
+ctrl-shift-1 = 'exec-and-forget herdr-key space 1'
+ctrl-shift-2 = 'exec-and-forget herdr-key space 2'
+ctrl-shift-3 = 'exec-and-forget herdr-key space 3'
+ctrl-shift-4 = 'exec-and-forget herdr-key space 4'
+ctrl-shift-5 = 'exec-and-forget herdr-key space 5'
+ctrl-shift-6 = 'exec-and-forget herdr-key space 6'
+ctrl-shift-7 = 'exec-and-forget herdr-key space 7'
+ctrl-shift-8 = 'exec-and-forget herdr-key space 8'
+ctrl-shift-9 = 'exec-and-forget herdr-key space 9'
+
+ctrl-up = 'exec-and-forget herdr-key agent prev'
+ctrl-down = 'exec-and-forget herdr-key agent next'
+ctrl-left = 'exec-and-forget herdr-key space prev'
+ctrl-right = 'exec-and-forget herdr-key space next'
+
+# A new agent in this space; a new space; this space's terminal, and back;
+# the picker of agents, spaces and repos.
+ctrl-t = 'exec-and-forget herdr-key new agent'
+ctrl-shift-t = 'exec-and-forget herdr-key new space'
+ctrl-s = 'exec-and-forget herdr-key term'
+ctrl-p = 'exec-and-forget herdr-key go'
+
+# Between the space's tabs: its agents and its terminal.
+ctrl-tab = 'exec-and-forget herdr-key tab next'
+ctrl-shift-tab = 'exec-and-forget herdr-key tab prev'
+
+ctrl-enter = 'exec-and-forget herdr-key split'
+ctrl-f = 'exec-and-forget herdr-key zoom'
+ctrl-shift-minus = 'exec-and-forget herdr-key resize left'
+ctrl-shift-equal = 'exec-and-forget herdr-key resize right'
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes

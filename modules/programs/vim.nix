@@ -3,6 +3,11 @@
 {
   programs.vim = {
     enable = true;
+    # vim-full builds the GTK GUI by default on macOS, which is never used
+    # here (terminal only) and which vim 9.2.1164 fails to compile against
+    # ("no member named 'scale' in 'struct Gui'" in image.c). Without the GUI
+    # it builds.
+    packageConfigurable = pkgs.vim-full.override { guiSupport = "no"; };
     plugins = with pkgs.vimPlugins; [ vim-airline vim-airline-themes vim-startify vim-tmux-navigator ];
     settings = { ignorecase = true; };
     extraConfig = ''

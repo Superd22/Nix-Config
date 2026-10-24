@@ -2,7 +2,7 @@
 
 The nix-darwin and home-manager config for my Macs: packages, dotfiles, Homebrew, the
 desktop (AeroSpace, SketchyBar, Raycast) and, behind one flag, everything needed to work
-at WeMaintain. It is written to be forked. Every personal choice is a `mine.*` option,
+ t WeMaintain. It is written to be forked. Every personal choice is a `mine.*` option,
 and a new host starts from a neutral template rather than from mine.
 
 macOS on Apple silicon only.

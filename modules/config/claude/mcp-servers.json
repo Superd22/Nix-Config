@@ -7,6 +7,14 @@
     "datagrip": {
       "url": "http://127.0.0.1:64402/stream",
       "type": "http"
+    },
+    "ios-simulator": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "ios-simulator-mcp@2.1.0"
+      ]
     }
   }
 }

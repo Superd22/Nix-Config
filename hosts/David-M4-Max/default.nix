@@ -1,4 +1,5 @@
-# David's M4 Max MacBook. Copied from hosts/David-M3-Pro by init on 2026-09-04.
+# David's M4 Max MacBook. Copied from the (since retired) David-M3-Pro host by
+# init on 2026-09-04.
 #
 # The directory name is the flake attribute name and matches `hostname -s`,
 # so `nix run .#build-switch` picks this host with no argument.
@@ -94,6 +95,14 @@
       # under the token `salesforce-cli` and is disabled upstream since
       # 2026-09-01 for failing Gatekeeper; the formula is the one that works.
       "sf"
+      # Local LLM inference server for Apple Silicon (https://omlx.ai), from
+      # the jundot/omlx tap pinned in flake.nix. `omlx start` runs it as a
+      # background service.
+      "omlx"
+      # Runtime for coding agents (https://herdr.dev): runs Claude Code and
+      # friends in their own terminals, survives disconnects, reachable from
+      # other machines. In homebrew-core, so no tap.
+      "herdr"
     ];
 
     casks = [
@@ -102,7 +111,8 @@
       "visual-studio-code"
       "zed"
       "openlens"
-      "warp"
+      # Terminal. Replaced Warp; config in modules/programs/ghostty.nix.
+      "ghostty"
       "claude-code@latest"
       "claude"
       # Communication

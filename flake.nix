@@ -31,6 +31,13 @@
       url = "github:openfga/homebrew-tap";
       flake = false;
     };
+    # oMLX ships its formula in the app repo itself (`brew tap jundot/omlx
+    # https://github.com/jundot/omlx`), not in a homebrew-* repo, so
+    # `nix-brew tap` can't pin it and it is declared here instead.
+    omlxTap = {
+      url = "github:jundot/omlx";
+      flake = false;
+    };
     secrets = {
       url = "git+ssh://git@github.com/superd22/nix-secrets?ref=main";
       flake = false;
@@ -54,7 +61,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = { self, darwin, nix-homebrew, homebrew-bundle, homebrew-core, homebrew-cask, deskflowHomebrewTap, openfgaTap, home-manager, nixpkgs, agenix, secrets, wm } @inputs:
+  outputs = { self, darwin, nix-homebrew, homebrew-bundle, homebrew-core, homebrew-cask, deskflowHomebrewTap, openfgaTap, omlxTap, home-manager, nixpkgs, agenix, secrets, wm } @inputs:
     let
       system = "aarch64-darwin";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -137,6 +144,7 @@
               extraTaps = {
                 "deskflow/homebrew-deskflow" = deskflowHomebrewTap;
                 "openfga/homebrew-openfga" = openfgaTap;
+                "jundot/homebrew-omlx" = omlxTap;
               } // generatedTaps;
             in
             {
