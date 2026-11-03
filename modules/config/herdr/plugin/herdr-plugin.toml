@@ -6,8 +6,9 @@
 # after a server restart, which forgets them, and the actions offer them on a
 # space from herdr's UI as well as from the prefix+t / prefix+i keys.
 #
-# It also hosts the popups, the code viewer (prefix+f) and the picker of
-# agents, spaces and repos (prefix+space, ../go.sh): a keybinding popup can't
+# It also hosts the popups, the code viewer (prefix+f), the picker of agents,
+# spaces and repos (prefix+space, ../go.sh), its new-agent step (prefix+a)
+# and the list of every key (prefix+?, ../keys.py): a keybinding popup can't
 # be given a title and shows "popup", a plugin's can, and AeroSpace's herdr
 # mode can open a plugin's from outside herdr.
 #
@@ -57,3 +58,19 @@ placement = "popup"
 width = "70%"
 height = "60%"
 command = ["herdr-go"]
+
+[[panes]]
+id = "new"
+title = "New agent"
+placement = "popup"
+width = "60%"
+height = "50%"
+command = ["herdr-go", "new"]
+
+[[panes]]
+id = "keys"
+title = "Keys"
+placement = "popup"
+width = "80%"
+height = "80%"
+command = ["herdr-keys"]

@@ -4,16 +4,21 @@
 # AeroSpace runs commands with its own PATH.
 #
 # Usage: herdr-agent new [<space_id>] | resume | new-space <dir> | exit [<status>] |
-#        term [<space_id>] | next | prev | <N>
+#        term [<space_id>] | next | prev | <1-10> | number
 #
 # The model: you work with agents and spaces, not tabs. Each space keeps its
 # agents as panes of one tab labelled `agents`, zoomed so one fills the
-# screen, and its terminal in a tab labelled `sh`. With
-# hide_tab_bar_when_single_tab, a space without a terminal has no tab bar.
+# screen, and its terminal in a tab labelled `sh`.
 #
 # Agents run as `claude; herdr-agent exit $?`: herdr drops the zoom when the
 # zoomed pane closes, so `exit` closes the pane itself and re-zooms a sibling
 # from a detached process, which outlives the pane.
+#
+# Each agent's position in the sidebar, the N of ctrl-N, is shown on its
+# sidebar row as the `$idx` pane token (config.toml). herdr has no such token
+# of its own, so `number` reports it, after every change to the agents and
+# every move between them; herdr forgets it on a restart, and the first move
+# puts it back.
 
 H="${HERDR_BIN_PATH:-herdr}"
 
@@ -47,6 +52,23 @@ agent_panes() {
   "$H" agent list | jq -r '.result.agents[].pane_id'
 }
 
+# Runs a command in a session of its own, after <delay> seconds: it outlives
+# this script, and the pane this script may be closing, whose process group
+# goes with it.
+detach() { # <delay> <command...>
+  perl -MPOSIX -e 'fork and exit; POSIX::setsid();
+    open STDIN, "</dev/null"; open STDOUT, ">/dev/null"; open STDERR, ">&STDOUT";
+    select undef, undef, undef, shift @ARGV; exec @ARGV' "$@"
+}
+
+number() {
+  local i=0 p
+  for p in $(agent_panes); do
+    i=$((i + 1))
+    "$H" pane report-metadata "$p" --source user:index --token "idx=#$i" >/dev/null
+  done
+}
+
 focus_agent_at() { # <offset from the focused agent> | at <N>
   local panes current n i
   mapfile -t panes < <(agent_panes)
@@ -63,6 +85,7 @@ focus_agent_at() { # <offset from the focused agent> | at <N>
     i=$(((current + $1 + n) % n))
   fi
   "$H" agent focus "${panes[$i]}" >/dev/null
+  detach 0 "$0" number
 }
 
 case "${1:-}" in
@@ -87,6 +110,7 @@ case "${1:-}" in
       "$H" pane zoom "$pane" --on >/dev/null
     fi
     start_claude "$pane" "$args"
+    detach 0 "$0" number-when "$pane"
     ;;
 
   new-space)
@@ -95,6 +119,7 @@ case "${1:-}" in
     pane=$(printf '%s' "$out" | jq -r .result.root_pane.pane_id)
     "$H" tab rename "$(printf '%s' "$out" | jq -r .result.root_pane.tab_id)" agents >/dev/null
     start_claude "$pane"
+    detach 0 "$0" number-when "$pane"
     ;;
 
   exit)
@@ -106,13 +131,26 @@ case "${1:-}" in
     # The last agent of the tab stays as a shell rather than closing the tab,
     # and maybe the space with it.
     [ -n "$next" ] || exit 0
-    # Closing the pane kills its process group, so the zoom is forked into a
-    # session of its own first, and waits for the close to land.
-    perl -MPOSIX -e 'fork and exit; POSIX::setsid();
-      open STDIN, "</dev/null"; open STDOUT, ">/dev/null"; open STDERR, ">&STDOUT";
-      select undef, undef, undef, 0.4; exec @ARGV' \
-      "$H" pane zoom "$next" --on
+    # Closing the pane kills this script, so what follows the close runs
+    # detached, once the close has landed.
+    detach 0.4 "$0" after-exit "$next"
     "$H" pane close "$me" >/dev/null
+    ;;
+
+  after-exit)
+    "$H" pane zoom "$2" --on >/dev/null
+    number
+    ;;
+
+  number) number ;;
+
+  number-when)
+    # A new pane counts as an agent once herdr has seen claude start in it.
+    for _ in $(seq 30); do
+      agent_panes | grep -qxF "$2" && break
+      sleep 0.5
+    done
+    number
     ;;
 
   term)
@@ -139,10 +177,10 @@ case "${1:-}" in
 
   next) focus_agent_at 1 ;;
   prev) focus_agent_at -1 ;;
-  [1-9]) focus_agent_at at "$1" ;;
+  [1-9]|10) focus_agent_at at "$1" ;;
 
   *)
-    echo "usage: herdr-agent new [<space_id>] | resume | new-space <dir> | exit [<status>] | term [<space_id>] | next | prev | <N>" >&2
+    echo "usage: herdr-agent new [<space_id>] | resume | new-space <dir> | exit [<status>] | term [<space_id>] | next | prev | <1-10> | number" >&2
     exit 2
     ;;
 esac

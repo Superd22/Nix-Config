@@ -2,10 +2,16 @@
 # popup (plugin/herdr-plugin.toml), opened by prefix+space and by ctrl-p in
 # AeroSpace's herdr mode.
 #
-# One list of everything: agents across spaces, then spaces, then repos with
-# no space yet. An agent goes straight to it; a space lists its agents, a new
-# agent and its terminal; a repo gets a space with claude running in it. The
-# agents, spaces and terminals themselves are herdr-agent's (agent.sh).
+# Usage: herdr-go [new]
+#
+# One list of everything: a new agent, agents across spaces, then spaces, then
+# repos with no space yet. An agent goes straight to it; a space lists its
+# agents, a new agent and its terminal; a repo gets a space with claude
+# running in it. The agents, spaces and terminals themselves are
+# herdr-agent's (agent.sh).
+#
+# A new agent asks where, the current space first, so enter starts it here;
+# `herdr-go new` (the plugin's `new` popup, ctrl-t and prefix+a) starts there.
 
 H="${HERDR_BIN_PATH:-herdr}"
 
@@ -46,9 +52,22 @@ pick() { # <prompt>
   grep -v '^$' | fzf --ansi --delimiter='\t' --with-nth=3 --prompt="$1" --reverse --no-sort
 }
 
-choice=$(printf '%s\n%s\n%s\n' "$(agents)" "$space_rows" "$repo_rows" | pick 'go> ') || exit 0
-kind=$(printf '%s' "$choice" | cut -f1)
-target=$(printf '%s' "$choice" | cut -f2)
+if [ "${1:-}" = new ]; then
+  kind=where
+else
+  choice=$(printf 'where\t\t+ new agent\n%s\n%s\n%s\n' "$(agents)" "$space_rows" "$repo_rows" | pick 'go> ') || exit 0
+  kind=$(printf '%s' "$choice" | cut -f1)
+  target=$(printf '%s' "$choice" | cut -f2)
+fi
+
+if [ "$kind" = where ]; then
+  # A space, the focused one first, or a repo to make one for.
+  here_first=$(printf '%s' "$spaces" | jq -r \
+    '.result.workspaces | sort_by(.focused | not)[] | "new\t\(.workspace_id)\t▸ \(.label)"')
+  choice=$(printf '%s\n%s\n' "$here_first" "$repo_rows" | pick 'new agent in> ') || exit 0
+  kind=$(printf '%s' "$choice" | cut -f1)
+  target=$(printf '%s' "$choice" | cut -f2)
+fi
 
 if [ "$kind" = space ]; then
   name=$("$H" workspace list | jq -r --arg w "$target" \

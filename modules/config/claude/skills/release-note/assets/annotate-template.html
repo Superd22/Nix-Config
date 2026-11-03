@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Copy per language: set lang, translate every visible string, keep the ring/tag positions. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature Walkthrough</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+HK:wght@400;500;700&display=swap">
+<style>
+/* Screens left to right in the order the user meets them; each has a numbered caption and callouts pinned on the image */
+:root {
+  --bg: #eef0f6;
+  --panel: #ffffff;
+  --ink: #1d2150;
+  --muted: #5b6080;
+  --navy: #282d6b;
+  --pin: #f0663a;
+  --line: #d7dae8;
+  --sans: "IBM Plex Sans", "Noto Sans HK", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14162b; --panel: #1e2140; --ink: #eceefa; --muted: #a3a8c9; --navy: #8f97e8; --pin: #ff7a4f; --line: #33375e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14162b; --panel: #1e2140; --ink: #eceefa; --muted: #a3a8c9; --navy: #8f97e8; --pin: #ff7a4f; --line: #33375e; color-scheme: dark }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 32px 24px 40px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 24px; }
+h1 { font-size: 26px; font-weight: 700; margin: 0; text-wrap: balance; color: var(--navy); }
+header p { margin: 0; color: var(--muted); font-size: 15px; }
+.where { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); width: 100%; }
+
+/* --cols: number of panels; phone screenshots read best at 3-4 per row */
+.steps { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 24px; align-items: start; }
+@media (max-width: 700px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.step { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cap { display: flex; gap: 12px; align-items: flex-start; min-height: 72px; }
+.num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--panel); font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+.cap h2 { font-size: 16px; margin: 3px 0 4px; }
+.cap p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+
+.shot { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 6px 24px rgba(20, 24, 70, .10); }
+.shot.phone { border-radius: 24px; max-width: 360px; justify-self: center; }
+.shot img { display: block; width: 100%; }
+/* Positions are % of the image: left = x/imgWidth, top = y/imgHeight */
+.ring { position: absolute; border: 3px solid var(--pin); border-radius: 8px; pointer-events: none; }
+.tag { position: absolute; background: var(--pin); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.3; padding: 5px 9px; border-radius: 6px; max-width: 62%; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="where">Admin · Section · Page</span>
+    <h1>Short feature title</h1>
+    <p>One line: who it is for and the problem it solves.</p>
+  </header>
+
+  <div class="steps" style="--cols: 3">
+    <section class="step">
+      <div class="cap"><span class="num">1</span><div>
+        <h2>What the user does here</h2>
+        <p>One or two lines, only facts visible on this screen.</p>
+      </div></div>
+      <div class="shot">
+        <img src="1-step.png" alt="Describe the screen">
+        <div class="ring" style="left:9%;top:76%;width:80%;height:10%"></div>
+        <div class="tag" style="left:9%;top:89%">Callout under the ring, never over the control</div>
+      </div>
+    </section>
+    <!-- Repeat .step per screen. Add class="shot phone" for app screenshots. -->
+  </div>
+</div>
+<script>
+// Exposes the page height to scripts/render.sh once images and fonts have loaded
+function mark() { document.documentElement.dataset.h = Math.ceil(document.body.getBoundingClientRect().height); }
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))]).then(mark);
+mark();
+</script>
+</body>
+</html>

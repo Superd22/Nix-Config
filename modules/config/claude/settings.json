@@ -33,10 +33,12 @@
       "mcp__mcp-wm-prodeng-staging__mcp-db___query",
       "mcp__mcp-wm-prodeng-staging__mcp-db___list_schemas",
       "mcp__mcp-wm-prodeng-staging__mcp-db___describe_table",
-      "mcp__mcp-wm-prodeng-staging__mcp-db___search_tables"
+      "mcp__mcp-wm-prodeng-staging__mcp-db___search_tables",
+      "mcp__clerk__patch_instance_config",
+      "mcp__clerk__put_instance_config"
     ]
   },
-  "model": "opus",
+  "model": "opus[1m]",
   "hooks": {
     "SessionStart": [
       {
@@ -60,7 +62,8 @@
     "miro@claude-plugins-official": true,
     "avoid-ai-writing@conorbronsdon-skills": true,
     "nopus@nopus": true,
-    "sam@wemaintain": true
+    "sam@wemaintain": true,
+    "typescript-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "claude": {
@@ -100,9 +103,10 @@
       "effortLevel": "medium"
     },
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "high"
     }
   },
+  "skipWorkflowUsageWarning": true,
   "switchModelsOnFlag": false,
   "agentPushNotifEnabled": true,
   "autoMode": {
@@ -114,6 +118,5 @@
       "$defaults",
       "The mcp-wm-prodeng-staging MCP server and the zsh alias withPg both connect to the STAGING Postgres, not production. Reads and writes through them are staging QA and are allowed. The mcp-db MCP server (without -staging) is production and read-only."
     ]
-  },
-  "skipWorkflowUsageWarning": true
+  }
 }

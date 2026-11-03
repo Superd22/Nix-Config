@@ -8,6 +8,10 @@
       "url": "http://127.0.0.1:64402/stream",
       "type": "http"
     },
+    "launchdarkly": {
+      "type": "http",
+      "url": "https://mcp.launchdarkly.com/mcp/launchdarkly"
+    },
     "ios-simulator": {
       "type": "stdio",
       "command": "npx",

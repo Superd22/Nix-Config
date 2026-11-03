@@ -1,70 +1,107 @@
 ---
 name: writing-shaping-docs
-description: Write up an already-shaped project as a shaping document (e.g. a Linear project description) — the write-up craft, not the shaping process.
+description: Write a shaping description (e.g. a Linear project description) a colleague who hasn't followed the project could hear read aloud in under 5 minutes, or improve, compare or audit an existing draft.
 disable-model-invocation: true
 ---
 
-The shaping is done: the exploration happened, the decisions are made, wayfinder tickets exist. This skill governs the **write-up** — packaging what the shapers know so a **cold reader** reaches the same a-ha they had. The document is judged by whether the cold reader gets there, never by template completeness.
+# Write a shaping description
 
-## The two readers
+Goal: a text you could read out loud to a colleague who hasn't followed the project, in under 5 minutes (roughly 700 words at most), that leaves them understanding what we're building and why. How well it reads aloud is a main quality criterion.
 
-Every paragraph serves two readers at once, and both are cold — they weren't in the shaping room, haven't read the discovery, don't know the roadmap:
+## 1. Read the ticket graph, read-only
 
-1. **The stakeholder** — smart, fluent in the business, technically literate but indifferent to implementation. Reads for problem, why, and solution.
-2. **The dev** — strong technically, short on business context. Needs the why to understand the work, then the solution and its boundaries.
+- Start from whatever the user points at: a project, a Wayfinder map issue, a doc. For a project, use `get_project` (with resources). For a map issue, use `get_issue` with relations, then list its sub-issues.
+- Respect any source the user excludes, such as a description they've already rewritten. Don't read it, even for cross-checking.
+- Follow linked documents, sub-issues and related issues until you understand the problem, the decisions, any impact or ROI analysis, and the open points.
+- Read the comments on every ticket. The resolution comment is the decision, and it overrides the question in the description.
+- Open the research findings behind a decision (research docs, analytics notes) when they might hold a number that sharpens a risk or the ROI. Summaries often drop the figure that makes a point land.
+- Never edit any of it. The rewrite lives elsewhere.
 
-Write for whichever of the two knows less about the sentence you're writing. The stakeholder gates the main body; the dev gates the annex.
+## 2. Find the essence first
 
-**Cold-reader rules** (each one is a real failure a reviewer flagged — see [EXAMPLES.md](EXAMPLES.md)):
+Before writing, put the project in one sentence you'd say out loud. Ex: "We display stock levels, locally and worldwide, wherever users pick parts." Everything you write must serve that sentence.
 
-- Expand every acronym and domain term at first use.
-- A sentence that leans on prior work must carry the fact, not the pointer. "This supersedes the discovery statement that X" is unreadable cold; state the decision and its consequence, in place.
-- Future plans get mentioned only when the sentence explains itself without the roadmap. "These states are the hook later enforcement hangs on" assumes the reader knows the later epics — either give the one-line context or cut.
-- Provenance is noise. How the doc, prototype, or decision came to be ("a carbon copy of...", "this was originally in the ticket that...") matters to the authors, not the readers.
+## 3. The relevance test
 
-## Altitude — what goes where
+For every sentence, ask: if I removed this, would my colleague misunderstand what we're building or why, or expect or trust the wrong thing? If not, cut it.
 
-The document is the top of a stack, and each layer has an owner:
+- A detail belongs only where it explains something. Name a system where it causes a problem, not in the context. Name a place where it makes an example concrete, not in a list.
+- Numbers are optional. Keep one only where it changes how seriously the listener takes a point, such as a risk or the ROI.
+- Cut screenshots, tables, data models, technical notes, history, evidence links, and how numbers were calculated.
+- Cut cosmetic UI (colours, layout, hover mechanics). Keep any UI element that tells the user something they'd otherwise miss. Ex: an icon showing another country has stock, or greying out parts with nothing on the shelf.
+- State how fresh the data is when it affects how much users trust it. Ex: "Stock refreshes every hour from NetSuite."
 
-| Layer | Carries | Reader |
-|---|---|---|
-| Main body | Problem → why → solution, readable end-to-end | Both, led by the stakeholder |
-| Boundaries | Out of scope, open questions | Both |
-| Annex | **Overview** of make-or-break technicals | The dev |
-| Wayfinder tickets | Full depth, micro-decisions, sequencing | The dev who picks up the ticket |
+## 4. Simplify without changing scope
 
-- The annex exists only for material the project stands or falls on (a data model that is make-or-break, a migration that constrains everything). It stays an overview — the entities, the relations, the one or two load-bearing decisions — and links to the tickets that carry the dives. If the main body depends on the annex to be understood, the body is broken.
-- Sequencing and dependencies live in the ticket graph. Mention a dependency in the doc only when it shaped the solution itself.
-- Micro-decisions ("field X deferred", a naming call) live in the ticket that owns them. In the doc they are pure noise.
+Every simplification must still mean what the tickets decided. Check each one for:
 
-An example skeleton — an example, not a template; shape sections to the project:
+- **Scope**: one warehouse or a whole country, local or worldwide.
+- **Count**: one control or two, one number or several.
+- **Who**: who can see it, who does the next step.
 
-> Problem / Why now / The solution / Out of scope / Still to settle / Annex: *the make-or-break thing*, overview
+Ex: "available in the local warehouse" is wrong when the decision shows a country total split by warehouse in the detail.
 
-## Section craft
+## 5. The read-aloud test
 
-- **Problem** — open with one specific story that shows why the status quo fails (the customer who did the absurd workaround), then generalize minimally. Numbers only if already quantified; a shaping doc re-litigates nothing.
-- **Why** — connect to the company priority and the prize. Settle "why now" and "why this is the dependency" in a few sentences each.
-- **Solution** — outcome-centered: narrate what the user does and what they get, in workflow order. Annotated screenshots or prototype captures carry it. Mechanics and data shapes stay out of this section entirely.
-- **Out of scope** — explicit exclusions that tell the team where to stop, each with its one-line reason.
-- **Still to settle** — genuinely open questions, each with where it gets decided.
-- **Annex** — the overview described above.
+Read every sentence as if you were saying it on a call.
 
-## Prose
+- You can say it in one breath. Split anything longer.
+- No parentheses or asides that you'd skip when speaking. Make them their own sentence or cut them.
+- No symbols or shorthand you can't say: arrows, slashes, ticket IDs mid-sentence. Put links and ticket IDs at the end of a line.
+- Numbers you can say naturally, with no strings of figures.
+- It flows from one point to the next. Each section starts from where the last one ended.
 
-- Short declarative sentences, one idea each. A sentence packing three facts behind em-dashes reads as clever to the author and opaque to everyone else.
-- When the content is a set of facts (states, field meanings, rules), write bullets, not woven prose. Prose implies flow; a list implies a list.
-- Every sentence must matter to at least one of the two readers. A sentence that matters to neither — however true — gets cut, not compressed.
-- Use the project's ubiquitous language, defined at first use, then never varied for elegance.
-- Bold marks the sentence a skimmer must not miss — at most one per paragraph.
+## 6. Structure
 
-## The cold-reader pass
+Use plain section titles, prose and short numbered lists.
 
-After drafting, reread the whole document twice — once as each reader — and fix what fails. Done when:
+**Context**: the real-world flow only. Describe what happens in the business, defining basic objects as you go. Say who does what and where. No systems, numbers, usage shares or feature description here. Ex: "When we need to repair a lift, we create a repair request and, if required, add spare parts to it. Adding spare parts can happen in two places: 1. Engineers can add parts directly when creating the repair request in the app. 2. Ops managers can assign a catalog part in the admin after the request has been created."
 
-- every acronym and term of art is defined at its first occurrence;
-- every sentence survives with zero knowledge of the discovery, prior tickets, or future epics;
-- the main body reads end-to-end with the annex deleted;
-- every technical detail sits at its altitude — body, annex overview, or ticket — with none orphaned in between.
+**Problems**: a numbered list. For each problem, give the cause, then what goes wrong for us in practice, then a concrete example if it helps. Ex: "Ops managers and Engineers don't have NetSuite access, so they can't see the stock levels when they order a part. As a result, they contact Supply to get an estimate, creating communication overhead."
 
-For before→after pairs of the failures these rules exist to prevent, read [EXAMPLES.md](EXAMPLES.md) while drafting or reviewing.
+**Why now**: the return on investment. In one or two sentences, set what we gain (money, time, volume) against the effort.
+
+- If the tickets contain an impact or ROI analysis, state its outcome with its real numbers.
+- If not, look for a figure in the tickets or research that could stand in, such as a count of duplicate orders or of requests to another team.
+- If there's none, give your own view and say plainly that it's subjective. Then add one line on how we could get the number. Ex: "No impact analysis was done. Subjectively, it's a small feature, and ordering right should save us far more than it costs. Counting last year's purchase orders on duplicate SKUs in NetSuite would put a number on it."
+- Never fall back on "people asked for it" or "the data is already there" as the reason.
+
+**What we're building**: a numbered list of what users will see.
+
+- If it helps, open with one short line saying where it applies. Keep it as simple as possible.
+- Phrase each item from the user's side. Use nested items for options or axes.
+- Define terms in their own short sentence. Ex: "Available means in stock in one of our warehouses and not reserved. Dropship locations don't count."
+- Give concrete examples of options when they make an item clearer.
+- Add one line of links to prototypes if they exist.
+
+**Not in this project**: short bullets. Phrase them as what the user should not expect. Ex: "Ordering a part that is available elsewhere won't always result in a transfer. You still need to talk to Supply." Put the ticket link at the end of the line.
+
+**Risks**: one line each, only real threats to the outcome. Use a number when it shows how big the threat is. Ex: "SG Ops mostly order outside repair requests. If they don't open the picker before ordering, the problem stays in SG."
+
+**How we'll know it works**: prefer what our systems already record over asking people. Subjective signals come last. Ex: "Fewer purchase orders on a SKU whose duplicate had stock at the time." If the tickets settled on subjective signals only, still propose signals our systems already record, and label them as a suggestion that departs from the decision.
+
+**Open questions**: only if the tickets leave something open that a listener would ask about. One line each.
+
+## 7. Style
+
+- Write the way you talk: "we", short sentences, everyday words, little bold.
+- No tables unless you're comparing several items across several attributes and prose would really fail.
+- Keep the figures and names you use exactly as in the tickets. Never invent anything. A subjective view must always be labelled as one.
+
+## 8. Probe before delivering
+
+- Re-read as a listener and ask the questions they would: Can I do this? Who does the next step? Does this widen or narrow what I see? How fresh is this? If the tickets don't answer one that matters, list it under Open questions.
+- Fix any sentence of yours that could be heard two ways.
+- Re-check the Context for numbers and systems, and remove them.
+- Re-check every item in What we're building and Not in this project. Rewrite it as something a user would say or notice, not as a spec.
+- Check the length: if reading it aloud would take more than 5 minutes, cut again.
+
+## 9. Deliver
+
+- Write the rewrite in chat first.
+- When improving someone else's draft, keep their wording and put your additions in bold so they can see what changed.
+- When asked to compare or audit someone's draft, go section by section and group findings under three headings:
+  - What's better in theirs.
+  - What drifts from the tickets: scope changes, merged or split decisions, departures from settled choices.
+  - What's missing that a listener needs. Flag claims that aren't in the tickets as unsourced, not wrong, since the author may know them. Offer to merge.
+- When the user asks for a document, put the whole text in a doc artifact and apply later feedback by editing only the affected sections.

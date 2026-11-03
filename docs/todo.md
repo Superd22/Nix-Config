@@ -48,3 +48,25 @@ events, so "peek" means on click.
 References: link handlers and plugin panes in herdr's
 [plugin docs](https://github.com/herdrdev/herdr/blob/v0.9.5/docs/next/website/src/content/docs/plugins.mdx);
 `docs/research/herdr-capabilities.md`, section F.
+
+## Centre herdr's tab bar text in the notch strip
+
+On the MacBook's built-in screen, Ghostty runs fullscreen over the notch
+strip (32pt tall; a row is about 17.5pt at font size 14), with 15pt of top
+padding painted in the tab bar's colour (`window-padding-color =
+"extend-always"`, `modules/programs/ghostty.nix`). The bar reads as one
+notch-tall strip, but its text sits in the bottom half.
+
+Centring it needs space *below* the tab bar row too, and neither tool gives
+that:
+
+- Ghostty pads only the window's outer edges, not between rows. Halving the
+  top padding to ~7pt centres the text but slides the next row (the agent's
+  first line) about 7pt under the notch, cutting it in the middle 185pt.
+- `adjust-cell-height` makes every row taller, costing rows everywhere.
+
+Watch for: a herdr option for the tab bar's height or a blank row under it
+(neither exists in 0.9.5; check `ui.*` in the
+[config reference](https://herdr.dev/llms.txt) after updates), or Ghostty
+filling the notch area itself (its `padded-notch` docs say "in the future we
+may fill it with the window background color").

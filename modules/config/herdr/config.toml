@@ -13,9 +13,20 @@ onboarding = false
 prefix = "ctrl+space"
 # Its default is prefix+r, which the resume command below also takes.
 resize_mode = "prefix+alt+r"
+# prefix+? is the list of every key below and AeroSpace's (keys.py), which
+# covers herdr's own help screen.
+help = "prefix+f1"
 # Up and down walk the agents in the sidebar's order, across spaces.
 previous_agent = "prefix+up"
 next_agent = "prefix+down"
+
+# Every key, filterable, like LazyVim's which-key. The plugin's popup; see
+# keys.py.
+[[keys.command]]
+key = "prefix+?"
+type = "shell"
+command = "herdr plugin pane open --plugin mine.spaces --entrypoint keys"
+description = "list every key"
 
 # The picker: agents across spaces, spaces (their agents, a new agent, their
 # terminal) and repos with no space yet. The plugin's popup; see go.sh.
@@ -25,11 +36,13 @@ type = "shell"
 command = "herdr plugin pane open --plugin mine.spaces --entrypoint go"
 description = "go to an agent, space or repo"
 
+# Where first, this space preselected: enter starts it here. The picker's
+# "+ new agent", skipping straight to it.
 [[keys.command]]
 key = "prefix+a"
 type = "shell"
-command = "herdr-agent new"
-description = "new agent in this space"
+command = "herdr plugin pane open --plugin mine.spaces --entrypoint new"
+description = "new agent (this space, or pick one)"
 
 # A new agent on a past Claude session of the space's repo.
 [[keys.command]]
@@ -93,8 +106,9 @@ status_indicators = "symbols"
 # By space, so the list holds still and prefix+up/down walk it predictably;
 # the picker is where who-needs-me shows first.
 agent_panel_sort = "spaces"
-# A space with no terminal has only its agents tab: no tab bar at all.
-hide_tab_bar_when_single_tab = true
+# The tab bar always shows, even for a space's lone agents tab: it is the row
+# Ghostty puts beside the MacBook's notch (modules/programs/ghostty.nix), and
+# it carries the herdr-mode indicator.
 # Whether AeroSpace's herdr mode is on; herdr-key.sh writes the file.
 tab_bar_right = [
   { type = "command", command = "cat ~/.cache/herdr-mode 2>/dev/null", interval_seconds = 1, timeout_seconds = 1 },
@@ -102,11 +116,13 @@ tab_bar_right = [
 ]
 
 # Claude rows lead with the conversation's title, which Claude Code sets as
-# the terminal title, rather than with the space.
+# the terminal title, rather than with the space. Under it, the space and the
+# agent's number, the N of ctrl-N, which herdr-agent reports (agent.sh); the
+# tab would always read "agents".
 [ui.sidebar.agents.rows_by_agent]
 claude = [
   ["state_icon", { token = "terminal_title_stripped", bold = true }],
-  [{ token = "workspace", dim = true }, { token = "tab", dim = true }],
+  [{ token = "workspace", dim = true }, { token = "$idx", dim = true }],
 ]
 
 [ui.sidebar.spaces]

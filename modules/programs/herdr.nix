@@ -31,6 +31,11 @@ in
     # the two definitions alike.
     (script "herdr-agent" ../config/herdr/agent.sh [ pkgs.jq pkgs.git ])
     (script "herdr-go" ../config/herdr/go.sh [ pkgs.jq pkgs.fzf ])
+    (pkgs.writeShellApplication {
+      name = "herdr-keys";
+      runtimeInputs = [ pkgs.python3 pkgs.fzf ];
+      text = "exec python3 ${../config/herdr/keys.py}";
+    })
     (script "herdr-space-tag" ../config/herdr/space-tag.sh [ pkgs.jq ])
     (script "herdr-view" ../config/herdr/view.sh [ pkgs.git ])
   ];

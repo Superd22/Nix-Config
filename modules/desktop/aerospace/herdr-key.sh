@@ -2,7 +2,7 @@
 # comes from its runtimeInputs. herdr itself is a Homebrew install, so its path
 # is added here: `exec-and-forget` runs with AeroSpace's PATH, not a shell's.
 #
-# Usage: herdr-key agent <N>|next|prev | space <N>|next|prev | tab next|prev |
+# Usage: herdr-key agent <1-10>|next|prev | space <N>|next|prev | tab next|prev |
 #        new agent|space | term | go | resize <dir> | split | zoom | mode on|off
 #
 # You move between agents and spaces, not tabs: the agents, the per-space
@@ -46,7 +46,8 @@ case "${1:-}" in
   tab) tab "$2" ;;
   new)
     case "$2" in
-      agent) herdr-agent new ;;
+      # Asks where, this space preselected; see go.sh.
+      agent) herdr plugin pane open --plugin mine.spaces --entrypoint new >/dev/null ;;
       # In the focused pane's directory, as herdr's own prefix+shift+n does,
       # and labelled after it; rename it with prefix+shift+w.
       space)
@@ -68,7 +69,7 @@ case "${1:-}" in
   split) herdr pane split --direction right --focus >/dev/null ;;
   zoom) herdr pane zoom --toggle >/dev/null ;;
   *)
-    echo "usage: herdr-key agent <N>|next|prev | space <N>|next|prev | tab next|prev | new agent|space | term | go | resize <dir> | split | zoom | mode on|off" >&2
+    echo "usage: herdr-key agent <1-10>|next|prev | space <N>|next|prev | tab next|prev | new agent|space | term | go | resize <dir> | split | zoom | mode on|off" >&2
     exit 2
     ;;
 esac
