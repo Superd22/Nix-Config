@@ -12,7 +12,9 @@
 # machine: `herdr plugin link ~/.config/nixos-config/modules/config/herdr/plugin`.
 # herdr keeps that registration in its own state, and a link points at the
 # working tree, so edits to the manifest need no relink.
-{ config, pkgs, ... }:
+#
+# Off unless the host sets `mine.programs.herdr.enable`.
+{ config, lib, pkgs, osConfig, ... }:
 
 let
   script = name: file: runtimeInputs: pkgs.writeShellApplication {
@@ -20,7 +22,7 @@ let
     text = builtins.readFile file;
   };
 in
-{
+lib.mkIf osConfig.mine.programs.herdr.enable {
   xdg.configFile."herdr/config.toml".source = config.lib.file.mkOutOfStoreSymlink
     "${config.home.homeDirectory}/.config/nixos-config/modules/config/herdr/config.toml";
 
@@ -29,7 +31,7 @@ in
   home.packages = [
     # Also built by modules/desktop/aerospace/scripts.nix, for herdr-key; keep
     # the two definitions alike.
-    (script "herdr-agent" ../config/herdr/agent.sh [ pkgs.jq pkgs.git ])
+    (script "herdr-agent" ../config/herdr/agent.sh [ pkgs.jq pkgs.git pkgs.python3 ])
     (script "herdr-go" ../config/herdr/go.sh [ pkgs.jq pkgs.fzf ])
     (pkgs.writeShellApplication {
       name = "herdr-keys";

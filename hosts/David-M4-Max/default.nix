@@ -74,6 +74,26 @@
     };
   };
 
+  # Vencord + the Discord MCP bridge. Pulls the Vesktop cask and points it at a
+  # Vencord build made from perso/discord-mcp; `discord` stays in the cask list
+  # below and is left alone. `vencord-sync` does the building.
+  mine.programs.vencord.enable = true;
+
+  # herdr's config and scripts, AeroSpace's herdr mode, and the LazyVim viewer
+  # herdr opens with prefix+f.
+  mine.programs.herdr.enable = true;
+  mine.programs.neovim.enable = true;
+
+  # herdr panes can't reach the LAN: macOS denies Local Network access to the
+  # herdr server, an unbundled binary it never prompts for. Open the master
+  # once from Ghostty (`ssh -fNM -o ControlPersist=yes 192.168.192.130`) and
+  # ssh from herdr rides its socket instead.
+  home-manager.users.david.programs.ssh.settings."192.168.192.130" = {
+    ControlMaster = "auto";
+    ControlPath = "~/.ssh/cm-%r@%h:%p";
+    ControlPersist = "yes";
+  };
+
   # Homebrew (#9). These used to be a flat list inside modules/homebrew.nix,
   # which meant a fork of this repo got Steam, NordVPN and Autodesk Fusion
   # whether it wanted them or not. Nothing here is a dependency of anything in

@@ -38,7 +38,7 @@
       "mcp__clerk__put_instance_config"
     ]
   },
-  "model": "opus[1m]",
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -51,27 +51,42 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/david/.claude/hooks/kjk-seed-target.sh",
+            "timeout": 120
+          },
+          {
+            "type": "command",
+            "command": "bash /Users/david/.claude/tools/kjk-worktree-prune/prune.sh",
+            "if": "Bash(git worktree add*)",
+            "timeout": 30,
+            "statusMessage": "Pruning idle kjk build folders"
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {
     "chrome-devtools-mcp@claude-plugins-official": true,
     "datadog@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true,
-    "sam@claude": true,
     "slack@claude-plugins-official": true,
     "miro@claude-plugins-official": true,
     "avoid-ai-writing@conorbronsdon-skills": true,
     "nopus@nopus": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "wm@wemaintain": true,
     "sam@wemaintain": true,
-    "typescript-lsp@claude-plugins-official": true
+    "clangd-lsp@claude-plugins-official": true,
+    "conversations@mine": true
   },
   "extraKnownMarketplaces": {
-    "claude": {
-      "source": {
-        "source": "directory",
-        "path": "/Users/david/wmtn/backend/packages/claude"
-      }
-    },
     "conorbronsdon-skills": {
       "source": {
         "source": "github",
@@ -84,16 +99,22 @@
         "repo": "Vistyy/nopus"
       }
     },
-    "wemaintain": {
-      "source": {
-        "source": "directory",
-        "path": "/Users/david/wmtn/backend/packages/claude"
-      }
-    },
     "samspike-dev": {
       "source": {
         "source": "directory",
         "path": "/Users/david/wmtn/backend/.claude/worktrees/sam-mods-spike/packages/claude/sam/spike"
+      }
+    },
+    "wemaintain": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/david/wmtn/garden"
+      }
+    },
+    "mine": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/david/.config/nixos-config/modules/config/claude/plugins"
       }
     }
   },
@@ -103,6 +124,9 @@
       "effortLevel": "medium"
     },
     "claude-opus-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
       "effortLevel": "high"
     }
   },

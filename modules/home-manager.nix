@@ -15,6 +15,9 @@ in
    ./programs/datagrip
    # Likewise: it owns home files and an option the work module contributes to.
    ./programs/claude-code
+   # Likewise: a cask, home files, and an MCP server it contributes to
+   # claude-code's list.
+   ./programs/vencord
   ];
 
   # It me

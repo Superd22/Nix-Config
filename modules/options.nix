@@ -132,6 +132,33 @@
       connections are in every project on every machine. Off means this config
       does not install DataGrip and never touches its files
     '';
+
+    herdr.enable = lib.mkEnableOption ''
+      herdr's configuration: `~/.config/herdr/config.toml` as a symlink into
+      modules/config/herdr, the `herdr-agent`, `herdr-go`, `herdr-keys`,
+      `herdr-space-tag` and `herdr-view` scripts its keys and plugin call, and,
+      with `mine.desktop.aerospace.enable`, AeroSpace's herdr mode
+      (ctrl-shift-g). Does not install herdr itself — that is a cask, named in
+      `hosts/<hostname>`
+    '';
+
+    neovim.enable = lib.mkEnableOption ''
+      Neovim with LazyVim, set up as a read-only code viewer:
+      `~/.config/nvim` as a symlink into modules/config/nvim, plus the language
+      servers its extras use. herdr's prefix+f opens it over an agent's repo.
+      `vim` stays the $EDITOR either way
+    '';
+
+    vencord.enable = lib.mkEnableOption ''
+      Vencord and the Discord MCP bridge: installs the Vesktop cask, points it
+      at a Vencord build made from `perso/discord-mcp`'s userplugin, switches
+      that plugin on, and registers the MCP server with Claude Code. Adds
+      `vencord-sync`, which is what actually clones and builds — a build is too
+      slow and too network-dependent for an activation script. Vesktop and not
+      the `discord` cask because userplugins need a source checkout and the
+      official client would have to be re-patched after every Discord update;
+      see the module header
+    '';
   };
 
   # What to install from Homebrew. This is the "wanted by a person" half of the

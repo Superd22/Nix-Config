@@ -27,9 +27,25 @@ let
   # A binding is a command or a list of them.
   resolveBinding = v: if builtins.isList v then map resolve v else resolve v;
 
-  settings = lib.recursiveUpdate raw {
-    mode.main.binding = lib.mapAttrs (_: resolveBinding) raw.mode.main.binding;
-    mode.herdr.binding = lib.mapAttrs (_: resolveBinding) raw.mode.herdr.binding;
+  # The herdr mode and the ctrl-shift-g that enters it come only with
+  # `mine.programs.herdr.enable`; without herdr every key in it would fail.
+  herdr = config.mine.programs.herdr.enable;
+  modes = if herdr then raw.mode else removeAttrs raw.mode [ "herdr" ] // {
+    main = raw.mode.main // {
+      binding = removeAttrs raw.mode.main.binding [ "ctrl-shift-g" ];
+    };
+  };
+
+  settings = raw // {
+    mode = modes // {
+      main = modes.main // {
+        binding = lib.mapAttrs (_: resolveBinding) modes.main.binding;
+      };
+    } // lib.optionalAttrs herdr {
+      herdr = modes.herdr // {
+        binding = lib.mapAttrs (_: resolveBinding) modes.herdr.binding;
+      };
+    };
   };
 
   # nix-darwin's module starts AeroSpace with `--config-path` pointing at the
@@ -55,7 +71,8 @@ in
 {
   config = lib.mkIf config.mine.desktop.aerospace.enable {
     # Also on PATH, so the same thing can be run from a terminal.
-    environment.systemPackages = [ scripts.workspace-to-next-monitor scripts.herdr-key scripts.ghostty-window ];
+    environment.systemPackages = [ scripts.workspace-to-next-monitor scripts.ghostty-window ]
+      ++ lib.optional herdr scripts.herdr-key;
 
     services.aerospace = {
       inherit settings;

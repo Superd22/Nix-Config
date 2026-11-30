@@ -12,9 +12,11 @@
 # herdr's config.toml (herdr.nix): lazy.nvim rewrites lazy-lock.json on every
 # install or update, and `:LazyExtras` writes lazyvim.json, which should land
 # in git rather than fail against a read-only store path.
-{ config, pkgs, ... }:
+#
+# Off unless the host sets `mine.programs.neovim.enable`.
+{ config, lib, pkgs, osConfig, ... }:
 
-{
+lib.mkIf osConfig.mine.programs.neovim.enable {
   xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink
     "${config.home.homeDirectory}/.config/nixos-config/modules/config/nvim";
 

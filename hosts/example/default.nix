@@ -85,7 +85,9 @@
     casks = [
       "docker-desktop"
       "visual-studio-code"
-      "warp"
+      # AeroSpace's ctrl-enter opens a Ghostty window (ghostty-window.sh), and
+      # modules/programs/ghostty.nix writes its config.
+      "ghostty"
       "google-chrome"
       "claude-code@latest"
       "claude"

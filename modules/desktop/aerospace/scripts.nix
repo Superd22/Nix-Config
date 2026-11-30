@@ -23,7 +23,7 @@ rec {
   # the same store path.
   herdr-agent = pkgs.writeShellApplication {
     name = "herdr-agent";
-    runtimeInputs = with pkgs; [ jq git ];
+    runtimeInputs = with pkgs; [ jq git python3 ];
     text = builtins.readFile ../../config/herdr/agent.sh;
   };
 

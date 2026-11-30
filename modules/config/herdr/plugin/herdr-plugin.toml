@@ -25,6 +25,16 @@ platforms = ["macos"]
 [[startup]]
 command = ["herdr-space-tag", "restore"]
 
+# The agent sidebar's tree of sub-conversations (herdr-agent tree and view),
+# which a server restart forgets.
+[[startup]]
+command = ["herdr-agent", "number"]
+
+# A click on a folded conversation in the sidebar unfolds it.
+[[events]]
+on = "pane.focused"
+command = ["herdr-agent", "focused"]
+
 [[actions]]
 id = "keep"
 title = "Mark space: keep"
